@@ -89,3 +89,11 @@ Edit the profile and project links in the homepage and component files above. Ke
 Set `NEXT_PUBLIC_SITE_URL` in a local environment file or deployment environment when using a custom website address. The default canonical address is configured in `app/site.ts`.
 
 The design notes are retained in `HOMEPAGE_EXPERIENCE_V2_PLAN.md`; the earlier direction is recorded in `HOMEPAGE_NAVBAR_DESIGN_BRIEF.md`.
+
+## Career dashboard
+
+Open **Career dashboard** from Competitive Programming on the existing portfolio. The dashboard uses recorded rating history, a linear target pace, nine weekly achievements, editable monthly goals and Monday reviews. Weeks start on Monday in India Standard Time.
+
+On the existing Vercel project, connect a **private** Blob store so Vercel sets BLOB_READ_WRITE_TOKEN. Add the server environment variable CAREER_DASHBOARD_PASSPHRASE with a randomly generated value of at least 24 characters. Set both for Preview or Production as appropriate and redeploy. Sign in with the same passphrase on each device. Sessions expire after seven days. Keep both values out of Git and public environment variables.
+
+For a local Vercel-style check, keep the credentials for a development store in .env.local and run npx next dev. The dashboard protects the API with a signed HTTP-only session and uses conditional Blob writes to detect concurrent edits. The existing coding problem roadmap keeps its browser storage.

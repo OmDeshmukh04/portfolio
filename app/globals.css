@@ -702,3 +702,4 @@ html { background: var(--paper); scroll-padding-top: 92px; }
   .experience-work-card { padding: 13px 14px; }
   .experience-work-card p { font-size: .78rem; }
 }
+.coding-career-link { display: flex; justify-content: center; margin: -15px 0 24px; }
